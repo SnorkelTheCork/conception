@@ -1,58 +1,63 @@
 # Programmation
 
-## Sélection aléatoire des rôles (Nour)
+### Objectif individuel (Nour)
 
-Au début de chaque manche de *L’Imitateur*, les quatre postes reçoivent chacun un rôle différent. C’est comme mélanger quatre cartes et en distribuer une à chaque poste. Les cartes sont **Imitateur**, **Cartographe**, **Radio-opérateur** et **Porteur de charge**. Comme chaque carte existe en un seul exemplaire, un rôle ne peut être donné qu’à un seul poste. Chaque poste a **une chance sur quatre** de recevoir un rôle précis.
+Une carte toujours identique risque d’être mémorisée. J’ai donc étudié comment varier la forêt d’une manche à l’autre, puis vérifié quel environnement de développement convenait à cette partie du projet. Je veux que les joueurs se retrouvent devant de nouveaux choix à chaque manche.
 
-### 1. Le joueur lance la manche
+Est-ce que je peux faire varier les chemins et l’extraction en réutilisant la même carte dans Unity?
 
-Dans le lobby, le joueur appuie sur **Prêt**. Après le décompte de trois secondes, Unity mélange les quatre rôles et associe un résultat à chacun des postes A, B, C et D.
+### Recherche
 
-![Le lobby du prototype avec les postes A à D, le décompte et le bouton Prêt](../scenario/images/01-lobby.png)
+J’ai étudié le système de cartes de Dead by Daylight. Les développeurs expliquent que des règles déterminent la forme de la carte et la position de lieux importants. Le reste est complété avec des tuiles génériques orientées au hasard. Pour Badham Preschool, ils ont créé plusieurs versions en conservant ses bâtiments et repères.
 
-### 2. Le joueur découvre son rôle
+[images]
 
-Quand les noms commencent à défiler, Unity connaît déjà le résultat. Le défilement ralentit, puis s’arrête sur le rôle attribué au joueur. Les quatre rôles ont la même durée d’animation et le même son de révélation.
+Une carte fixe donne les mêmes possibilités à chaque manche. Générer une forêt entière demanderait de reconstruire les sentiers et leurs embranchements. J’ai retenu une solution intermédiaire. Les quatre départs et les chemins principaux restent en place. Le programme fait varier **une zone d’extraction parmi trois** et **l’état de trois raccourcis**.
 
-![Le poste A découvre son rôle de Porteur de charge à la fin du tirage](./images/02-tirage.png)
+### Prototype dans Unity
 
-### 3. Le rôle accompagne le joueur dans la forêt
+La vue de haut permet de comparer les configurations sans se déplacer dans la forêt. Les cercles **A à D** montrent les départs, les **H** indiquent les zones d’extraction et les **P** indiquent les passages. Le H actif est jaune, les passages ouverts sont verts et les repères inactifs sont gris et transparents.
 
-La forêt utilise le résultat du tirage pour donner à chaque poste ses commandes et son équipement. Lors de la manche illustrée, le poste A a reçu **Porteur de charge**. On retrouve ce même rôle à côté de **Joueur A** dans le bilan, où les quatre attributions sont révélées.
+- **1 · Carte fixe.** Le bouton **Régénérer** conserve la même configuration.
+- **2 · Extraction variable.** Le bouton change la zone active. Les passages restent ouverts.
+- **3 · Extraction et passages variables.** Le bouton change l’extraction et les obstacles. C’est le mode actif au lancement de la démo.
 
-![Bilan de la manche confirmant les quatre rôles, dont Porteur de charge pour le joueur A](../scenario/images/06-resume.png)
+### Code qui change la carte
 
-### Schéma du tirage
-
-```mermaid
-flowchart TD
-    pret["Le joueur appuie sur Prêt"]
-    chrono["Le lobby lance un décompte de 3 s"]
-    melange["Unity mélange et attribue les quatre rôles"]
-    revelation["Le défilement révèle le rôle du poste A"]
-    foret["La forêt initialise les quatre postes"]
-
-    pret --> chrono --> melange --> revelation --> foret
-    melange -.->|"Même attribution"| foret
-```
-
-### Le code derrière le mélange
-
-Dans `TirageRoles.cs`, les quatre rôles sont rangés dans un tableau. Le code part de la dernière case, choisit au hasard une case parmi celles qui restent et échange leurs rôles. Il recommence avec les cases précédentes. Cette méthode s’appelle le **mélange de Fisher-Yates**.
+Dans `ConfigurationForet.cs`, `ChoisirExtraction()` active une seule zone. `ChoisirBlocages()` choisit l’état des passages et `AppliquerBlocages()` active les obstacles correspondants dans la scène.
 
 ```csharp
-for (int i = roles.Length - 1; i > 0; i--)
+for (int i = 0; i < blocages.Length; i++)
 {
-    int autre = Random.Range(0, i + 1);
-    (roles[i], roles[autre]) = (roles[autre], roles[i]);
+    blocages[i].SetActive((masqueBlocages & (1 << i)) != 0);
 }
 ```
 
-`EcranTirage.cs` utilise l’attribution pour afficher le rôle au bon moment. `PartieForet.cs` utilise cette même attribution pour préparer les quatre postes en début de partie.
+Le masque contient une décision par raccourci. Un bit à `1` active l’obstacle et bloque le passage. Les deux cas extrêmes sont écartés pour conserver au moins un passage ouvert et un passage bloqué. Les six combinaisons de passages et les trois zones d’extraction donnent **18 configurations possibles**. Le tirage écarte aussi la dernière zone active et le dernier ensemble de blocages pour rendre chaque nouvelle génération visible.
 
-### Ce que la démo permet de vérifier
+### Tests de faisabilité
 
-Dans le prototype sur un seul PC, on voit d’abord le tirage du poste A. Une fois en forêt, les touches **1 à 4** permettent de passer d’un poste simulé à l’autre et de vérifier les rôles. Un test automatisé a vérifié **150 tirages sans doublon** et confirmé que chacun des rôles pouvait apparaître à chacun des quatre postes.
+| Essai                                 | Résultat observé                                                                                                                 |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Régénérer en mode carte fixe          | L’extraction reste au nord-est et les trois passages restent ouverts.                                                            |
+| Régénérer en mode extraction variable | La zone active change et les passages restent ouverts.                                                                           |
+| Régénérer en mode complet             | La zone active et l’état des passages changent. Une seule zone est active, avec au moins un passage ouvert et un passage bloqué. |
+
+Le test automatisé a contrôlé **161 régénérations** dans les trois modes. Il valide les règles de tirage et l’état des objets de la scène. L’accessibilité de toutes les zones depuis chacun des quatre départs reste à vérifier.
+
+![Première configuration, extraction à l’ouest et passage près du départ A bloqué](./images/foret-variable-configuration-1.jpg)
+
+![Après régénération, extraction au sud et passage près du départ C également bloqué](./images/foret-variable-configuration-2.jpg)
+
+### Vidéo de démonstration
+
+La séquence à filmer compare les trois modes et surligne l’appel à `ChoisirExtraction()` puis à `ChoisirBlocages()` quand la configuration change à l’écran.
+
+<!-- lien YouTube -->
+
+[Consignes de la démo de faisabilité](https://t-o-f.info/aide/#/creation/interactivite/faisabilite/)
+
+Rédaction assistée par OpenAI Codex (GPT-6).
 
 ## Multijoueur (Bradley)
 
