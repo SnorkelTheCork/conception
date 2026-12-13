@@ -22,13 +22,21 @@ J’ai comparé les outils selon les besoins du projet ainsi que mes propres com
 
 [gif]
 
-- Le bouton 'regénérer' permet de regénérer la configuration de la carte, changeant les emplacements des zones d'extraction entre 3 options, et ouvrant/fermant les passages.
+Le bouton 'regénérer' permet de regénérer la configuration de la carte, changeant les emplacements des zones d'extraction entre 3 options, et ouvrant/fermant les passages.
 
 ### Code qui change la carte
+
+Les fonctions importantes dans le code sont ChoisirConfigurationCarte(), TirerSansRepeter et SetActive()
+
+Au début d’une manche, NouvelleManche appelle ChoisirConfigurationCarte. Cette fonction choisit l’extraction et l’état des passages. TirerSansRepeter évite de reprendre immédiatement le tirage précédent. SetActive active ou désactive les objets de la scène, comme une zone d’extraction ou un blocage.
 
 ### Tests de faisabilité
 
 Le test consistera simplement à regénerer plusieurs fois la carte et observer si les changements correspondent à l'objectif désiré. Il faut que 'les joueurs se retrouvent devant de nouveaux choix à chaque manche.'
+
+Pour cela, je vérifie que l’extraction change, que les passages peuvent changer d’état et qu’on ne retombe pas immédiatement sur la même configuration.
+
+Le H indique l’extraction et les P indiquent les passages.
 
 Exemple :
 ![Première configuration, extraction à l’ouest et passage près du départ A bloqué](./images/foret-variable-configuration-1.jpg)
@@ -37,11 +45,7 @@ Exemple :
 
 ### Vidéo de démonstration
 
-<!-- lien YouTube -->
-
-[Consignes de la démo de faisabilité](https://t-o-f.info/aide/#/creation/interactivite/faisabilite/)
-
-Rédaction assistée par OpenAI Codex (GPT-6).
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FxkDH0W-MvI?si=sQu0kgftv82_j-G9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Multijoueur (Bradley)
 
