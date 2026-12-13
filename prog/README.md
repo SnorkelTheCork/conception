@@ -26,27 +26,16 @@ J’ai comparé les outils selon les besoins du projet ainsi que mes propres com
 
 ### Code qui change la carte
 
-Dans `ConfigurationForet.cs`, `ChoisirExtraction()` active une seule zone. `ChoisirBlocages()` choisit l’état des passages et `AppliquerBlocages()` active les obstacles correspondants dans la scène.
-
-```csharp
-for (int i = 0; i < blocages.Length; i++)
-{
-    blocages[i].SetActive((masqueBlocages & (1 << i)) != 0);
-}
-```
-
-Le masque contient une décision par raccourci. Un bit à `1` active l’obstacle et bloque le passage. Les deux cas extrêmes sont écartés pour conserver au moins un passage ouvert et un passage bloqué. Les six combinaisons de passages et les trois zones d’extraction donnent **18 configurations possibles**. Le tirage écarte aussi la dernière zone active et le dernier ensemble de blocages pour rendre chaque nouvelle génération visible.
-
 ### Tests de faisabilité
 
 Le test consistera simplement à regénerer plusieurs fois la carte et observer si les changements correspondent à l'objectif désiré. Il faut que 'les joueurs se retrouvent devant de nouveaux choix à chaque manche.'
+
+Exemple :
 ![Première configuration, extraction à l’ouest et passage près du départ A bloqué](./images/foret-variable-configuration-1.jpg)
 
 ![Après régénération, extraction au sud et passage près du départ C également bloqué](./images/foret-variable-configuration-2.jpg)
 
 ### Vidéo de démonstration
-
-La séquence à filmer compare les trois modes et surligne l’appel à `ChoisirExtraction()` puis à `ChoisirBlocages()` quand la configuration change à l’écran.
 
 <!-- lien YouTube -->
 
