@@ -10,7 +10,9 @@ Est-ce que je peux faire varier les chemins et l’extraction en réutilisant la
 
 J’ai étudié le système de cartes de Dead by Daylight. Les développeurs expliquent que des règles déterminent la forme de la carte et la position de lieux importants. Le reste est complété avec des tuiles génériques orientées au hasard. Pour Badham Preschool, ils ont créé plusieurs versions en conservant ses bâtiments et repères.
 
-[images]
+![alt text](<images/2899093390_preview_Badham Preschool I.jpg>)
+![alt text](<images/2899093390_preview_Badham Preschool II.jpg>)
+![alt text](<images/2899093390_preview_Badham Preschool III.jpg>)
 
 Une carte fixe donne les mêmes possibilités à chaque manche. Générer une forêt au complet à chaque fois demanderait de reconstruire les sentiers et leurs embranchements. J’ai donc retenu une solution intermédiaire. Les quatre départs et les chemins principaux restent en place. Le programme fait varier **une zone d’extraction parmi trois** et **l’état de trois raccourcis**.
 
@@ -20,7 +22,8 @@ J’ai comparé les outils selon les besoins du projet ainsi que mes propres com
 
 À l'aide de OpenAI Codex, j'ai imaginé une carte adaptée à notre concept et développé un programme simple pour tester et démontrer les changements que peut subir la carte.
 
-[gif]
+![alt text](images/foret-variable-configuration-1.jpg)
+![alt text](images/foret-variable-configuration-2.jpg)
 
 Le bouton 'regénérer' permet de regénérer la configuration de la carte, changeant les emplacements des zones d'extraction entre 3 options, et ouvrant/fermant les passages.
 
