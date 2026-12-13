@@ -6,21 +6,23 @@ Une carte toujours identique risque d’être mémorisée. J’ai donc étudié 
 
 Est-ce que je peux faire varier les chemins et l’extraction en réutilisant la même carte dans Unity?
 
-### Recherche
+### Recherche et conception
 
 J’ai étudié le système de cartes de Dead by Daylight. Les développeurs expliquent que des règles déterminent la forme de la carte et la position de lieux importants. Le reste est complété avec des tuiles génériques orientées au hasard. Pour Badham Preschool, ils ont créé plusieurs versions en conservant ses bâtiments et repères.
 
 [images]
 
-Une carte fixe donne les mêmes possibilités à chaque manche. Générer une forêt entière demanderait de reconstruire les sentiers et leurs embranchements. J’ai retenu une solution intermédiaire. Les quatre départs et les chemins principaux restent en place. Le programme fait varier **une zone d’extraction parmi trois** et **l’état de trois raccourcis**.
+Une carte fixe donne les mêmes possibilités à chaque manche. Générer une forêt au complet à chaque fois demanderait de reconstruire les sentiers et leurs embranchements. J’ai donc retenu une solution intermédiaire. Les quatre départs et les chemins principaux restent en place. Le programme fait varier **une zone d’extraction parmi trois** et **l’état de trois raccourcis**.
+
+J’ai comparé les outils selon les besoins du projet ainsi que mes propres compétences. Unity était le meilleur choix pour cette partie car c'est un logiciel fabriqué pour créer des jeux vidéos, dans lequel il est simple et efficace de faire des tests concernant le code et de facilement visualiser les résultat.
 
 ### Prototype dans Unity
 
-La vue de haut permet de comparer les configurations sans se déplacer dans la forêt. Les cercles **A à D** montrent les départs, les **H** indiquent les zones d’extraction et les **P** indiquent les passages. Le H actif est jaune, les passages ouverts sont verts et les repères inactifs sont gris et transparents.
+À l'aide de OpenAI Codex, j'ai imaginé une carte adaptée à notre concept et développé un programme simple pour tester et démontrer les changements que peut subir la carte.
 
-- **1 · Carte fixe.** Le bouton **Régénérer** conserve la même configuration.
-- **2 · Extraction variable.** Le bouton change la zone active. Les passages restent ouverts.
-- **3 · Extraction et passages variables.** Le bouton change l’extraction et les obstacles. C’est le mode actif au lancement de la démo.
+[gif]
+
+- Le bouton 'regénérer' permet de regénérer la configuration de la carte, changeant les emplacements des zones d'extraction entre 3 options, et ouvrant/fermant les passages.
 
 ### Code qui change la carte
 
@@ -37,14 +39,7 @@ Le masque contient une décision par raccourci. Un bit à `1` active l’obstacl
 
 ### Tests de faisabilité
 
-| Essai                                 | Résultat observé                                                                                                                 |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Régénérer en mode carte fixe          | L’extraction reste au nord-est et les trois passages restent ouverts.                                                            |
-| Régénérer en mode extraction variable | La zone active change et les passages restent ouverts.                                                                           |
-| Régénérer en mode complet             | La zone active et l’état des passages changent. Une seule zone est active, avec au moins un passage ouvert et un passage bloqué. |
-
-Le test automatisé a contrôlé **161 régénérations** dans les trois modes. Il valide les règles de tirage et l’état des objets de la scène. L’accessibilité de toutes les zones depuis chacun des quatre départs reste à vérifier.
-
+Le test consistera simplement à regénerer plusieurs fois la carte et observer si les changements correspondent à l'objectif désiré. Il faut que 'les joueurs se retrouvent devant de nouveaux choix à chaque manche.'
 ![Première configuration, extraction à l’ouest et passage près du départ A bloqué](./images/foret-variable-configuration-1.jpg)
 
 ![Après régénération, extraction au sud et passage près du départ C également bloqué](./images/foret-variable-configuration-2.jpg)
