@@ -31,12 +31,12 @@ Pour cela, je vérifie que l’extraction change, que les passages peuvent chang
 Le H indique l’extraction et les P indiquent les passages.
 
 ![alt text](images/foret-variable-configuration-1.jpg)
-L'extraction à l’ouest et passage près du départ A bloqué
+
+L'extraction à l’ouest et le passage près du départ A bloqué
 
 ![alt text](images/foret-variable-configuration-2.jpg)
-Après regénération, l'extraction au sud et passage près du départ C également bloqué
 
-Le H indique l’extraction et les P indiquent les passages.
+Après regénération, l'extraction au sud et le passage près du départ C aussi bloqué
 
 ### Code qui change la carte
 
