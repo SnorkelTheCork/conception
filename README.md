@@ -1,54 +1,43 @@
 # L’Imitateur
 
-Ce site présente la faisabilité d’un *concept d’expérience multimédia* proposé dans le cours *582-501 MO, Conception d’une expérience multimédia* au collège Montmorency, enseigné par Thomas O. Fredericks.
+Ce site présente la conception et la faisabilité de _L’Imitateur_, une installation de jeu d’arcade multijoueur imaginée dans le cadre du cours _Conception d’une expérience multimédia_ au collège Montmorency.
 
 ## Équipe
 
-- Nour (programmation)
-- Rada (technique)
-- Iryna (esthétique)
-- Bradley (programmation)
+- Nour : programmation
+- Rada : technique
+- Iryna : esthétique
+- Bradley : programmation
 
-## Résumé du projet
+## Concept
 
-Un jeu d’arcade multijoueur dans lequel quatre soldats doivent s’échapper d’une forêt labyrinthique en communiquant par radio. Parmi eux se cache un imposteur qui cherche à les éliminer et à saboter leur extraction.
+Quatre joueurs se retrouvent dans une forêt sombre et doivent retrouver la zone d’extraction pour s’échapper en hélicoptère. Pour s'en sortir les joueurs doivent s'entraider grâce à leurs rôles différents : Cartographe, Radio-opérateur et Porteur de charge.
 
-## Le parcours de l’interacteur
+Le quatrième rôle est l'Imitateur. Son objectif sera d'éliminer tout le monde discrètement ou pas.
 
-Lorsque les joueurs arrivent devant l’installation, ils découvrent quatre écrans disposés de manière à ce que chacun voie uniquement son propre écran. Chaque joueur est invité à se placer devant un poste et à prendre une manette.
+## Parcours de l’interacteur
 
-Depuis le menu du jeu, les joueurs appuient sur un bouton de leur manette pour indiquer qu’ils sont prêts. Dès qu’un joueur se déclare prêt, un compte à rebours commence. Cela permet de lancer une partie sans attendre que les quatre postes soient occupés.
+Le joueur choisit un poste, rejoint la partie et se déclare prêt. Après le compte à rebours, son rôle lui est révélé sur son écran. Il explore ensuite la forêt, utilise les possibilités de son rôle et cherche avec les autres soldats comment rejoindre l’extraction. Si son personnage est éliminé pendant que la manche continue, il observe un soldat encore en jeu. À la fin, un résumé présente l’issue de la manche et les événements importants.
 
-Une fois la partie lancée, une animation révèle le rôle attribué aléatoirement à chaque joueur. Tous les rôles possèdent une interface similaire, avec quelques différences.
+Le déroulement détaillé, scène par scène, se trouve dans le [scénario](scenario/README.md).
 
-- **Imitateur**
+## Installation et participation
 
-  Les commandes apparaissent dans le coin droit de l’écran. Un bouton permet de courir, un autre d’attaquer et un troisième de s’approcher discrètement d’un joueur pendant une durée limitée. La main de son personnage est tachée.
+L’installation comprend quatre postes avec un écran, une manette et un casque par joueur. Les écrans permettent à chacun de suivre son propre point de vue et de découvrir son rôle individuellement.
 
-- **Cartographe**
+Le jeu peut accueillir de un à quatre joueurs humains. Les places inoccupées peuvent être prises en charge par le jeu.
 
-  Les commandes apparaissent dans le coin droit de l’écran. Un bouton permet de courir, un autre d’afficher la carte en plein écran pendant une durée limitée et un troisième de tracer un chemin temporaire, visible pendant cinq secondes. Cette dernière capacité peut être utilisée deux fois. Lorsqu’il affiche la carte, une animation montre son personnage en train de l’ouvrir.
+## Public cible et communauté
 
-- **Radio-opérateur**
+Le projet s’adresse aux personnes qui aiment atteindre un objectif, coopérer et prendre des décisions dans une situation incertaine. Les joueurs doivent progresser ensemble, notamment en utilisant les signaux et la radio, tout en se demandant si l’un d’eux est l’Imitateur.
 
-  Les commandes apparaissent dans le coin droit de l’écran. Un bouton permet de courir, un autre d’appeler l’hélicoptère pour obtenir ses coordonnées, avec une limite de deux utilisations, et un troisième d’activer une écholocalisation pendant cinq secondes pour repérer la position relative des personnages. Le personnage tient une vieille radio militaire dont l’interface affiche une batterie faible, les signaux d’écholocalisation et, temporairement, les coordonnées de l’hélicoptère.
+## Originalité
 
-- **Porteur de charge**
+_L’Imitateur_ associe un objectif collectif, des rôles différents et une menace cachée. Les joueurs doivent s’entraider pour trouver l’extraction, mais ne peuvent pas être certains des intentions de leurs partenaires. La forêt et ses passages variables rendent aussi l’exploration moins prévisible d’une manche à l’autre.
 
-  Les commandes apparaissent dans le coin droit de l’écran. Un bouton permet de courir, un autre de lancer une grenade et un troisième de poser une mine. Un indicateur affiche la quantité disponible pour chaque objet, soit une grenade et une mine. Le personnage tient une grenade. Lorsqu’il déclenche une action avec son équipement, une animation accompagne le geste et un réticule de visée apparaît.
+## Sections du projet
 
-Tous les joueurs disposent d’une barre d’endurance située en bas, au centre de l’écran. Elle indique combien de temps ils peuvent encore courir. Un compte à rebours apparaît également en haut, au centre de l’écran.
-
-Pendant la partie, les personnages sont séparés dans un environnement virtuel sombre. À la fin de la manche, les joueurs voient un résumé présentant le classement, les scores, les survivants et les gagnants.
-
-Deux boutons sont alors disponibles dans l’interface, **Menu** et **Rejouer**.
-
-## Comment le projet s’adapte-t-il à un ou plusieurs interacteurs ?
-
-L’installation peut accueillir de un à quatre joueurs humains. Les rôles inoccupés peuvent être pris en charge par des personnages contrôlés par le jeu. L’expérience conserve ainsi son fonctionnement collectif, même lorsqu’une seule personne joue.
-
-## Pourquoi ce projet est-il original ?
-
-L’originalité du projet repose notamment sur son esthétique et sur la combinaison de la coopération et de la méfiance. Inspiré des jeux de poursuite, il encourage les joueurs à communiquer et à s’entraider pour s’échapper. Les capacités propres à chaque rôle enrichissent les échanges et renforcent l’importance de la communication.
-
-L’Imitateur poursuit un objectif individuel. Pour gagner, il doit éliminer les autres tout en communiquant avec eux pour gagner leur confiance. Les joueurs doivent donc coopérer tout en doutant des intentions de leurs partenaires.
+- [Scénario](scenario/README.md)
+- [Technique](technique/README.md)
+- [Esthétique](esthetique/README.md)
+- [Programmation](prog/README.md)
