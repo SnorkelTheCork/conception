@@ -18,22 +18,11 @@ Une carte fixe donne les mêmes possibilités à chaque manche. Générer une fo
 
 J’ai comparé les outils selon les besoins du projet ainsi que mes propres compétences. Unity était le meilleur choix pour cette partie car c'est un logiciel fabriqué pour créer des jeux vidéos, dans lequel il est simple et efficace de faire des tests concernant le code et de facilement visualiser les résultat.
 
-### Prototype dans Unity
+### Unity et test de faisabilité
 
 À l'aide de OpenAI Codex, j'ai imaginé une carte adaptée à notre concept et développé un programme simple pour tester et démontrer les changements que peut subir la carte.
 
-![alt text](images/foret-variable-configuration-1.jpg)
-![alt text](images/foret-variable-configuration-2.jpg)
-
 Le bouton 'regénérer' permet de regénérer la configuration de la carte, changeant les emplacements des zones d'extraction entre 3 options, et ouvrant/fermant les passages.
-
-### Code qui change la carte
-
-Les fonctions importantes dans le code sont ChoisirConfigurationCarte(), TirerSansRepeter et SetActive()
-
-Au début d’une manche, NouvelleManche appelle ChoisirConfigurationCarte. Cette fonction choisit l’extraction et l’état des passages. TirerSansRepeter évite de reprendre immédiatement le tirage précédent. SetActive active ou désactive les objets de la scène, comme une zone d’extraction ou un blocage.
-
-### Tests de faisabilité
 
 Le test consistera simplement à regénerer plusieurs fois la carte et observer si les changements correspondent à l'objectif désiré. Il faut que 'les joueurs se retrouvent devant de nouveaux choix à chaque manche.'
 
@@ -41,10 +30,19 @@ Pour cela, je vérifie que l’extraction change, que les passages peuvent chang
 
 Le H indique l’extraction et les P indiquent les passages.
 
-Exemple :
-![Première configuration, extraction à l’ouest et passage près du départ A bloqué](./images/foret-variable-configuration-1.jpg)
+![alt text](images/foret-variable-configuration-1.jpg)
+L'extraction à l’ouest et passage près du départ A bloqué
 
-![Après régénération, extraction au sud et passage près du départ C également bloqué](./images/foret-variable-configuration-2.jpg)
+![alt text](images/foret-variable-configuration-2.jpg)
+Après regénération, l'extraction au sud et passage près du départ C également bloqué
+
+Le H indique l’extraction et les P indiquent les passages.
+
+### Code qui change la carte
+
+Les fonctions importantes dans le code sont ChoisirConfigurationCarte(), TirerSansRepeter et SetActive()
+
+Au début d’une manche, NouvelleManche appelle ChoisirConfigurationCarte. Cette fonction choisit l’extraction et l’état des passages. TirerSansRepeter évite de reprendre immédiatement le tirage précédent. SetActive active ou désactive les objets de la scène, comme une zone d’extraction ou un blocage.
 
 ### Vidéo de démonstration
 
