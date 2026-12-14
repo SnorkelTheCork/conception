@@ -16,6 +16,11 @@
   <img src="medias/3D/soldat_parfait.png" alt="Soldat - parfait" height="420" />
   <img src="medias/3D/soldat_gratuit.png" alt="Soldat - gratuit" height="420" />
 </p>
+<p align="center">
+  Concept art par Iryna  -  
+  Modèle idéale (6,99$) par owowowsam  -  
+  Modèle gratuite par adrianosinezio
+</p>
 
 ### Inspirations
 ![Moodboard](medias/Inspirations.jpg)
