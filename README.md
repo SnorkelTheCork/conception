@@ -33,7 +33,15 @@ Le projet s’adresse aux personnes qui aiment atteindre un objectif, coopérer 
 
 ## Originalité
 
-_L’Imitateur_ associe un objectif collectif, des rôles différents et une menace cachée. Les joueurs doivent s’entraider pour trouver l’extraction, mais ne peuvent pas être certains des intentions de leurs partenaires. La forêt et ses passages variables rendent aussi l’exploration moins prévisible d’une manche à l’autre.
+## Pourquoi ce projet est original ?
+
+_L’Imitateur_ reprend des idées connues de jeux vidéos de déduction en multijoueur, mais les organise autour d’une installation à quatre postes.
+
+Dans [Among Us](https://www.innersloth.com/games/among-us/), les joueurs accomplissent des tâches tandis que l’Imposteur sabote le groupe. Dans [Dead by Daylight](https://deadbydaylight.com/game/), quatre survivants coopèrent pour échapper à un tueur.
+
+Notre projet ne prétend pas inventer ces mécaniques séparément.
+
+Sa particularité est de les faire vivre dans une installation où chaque joueur a son propre écran, sa manette et son casque.
 
 ## Sections du projet
 
