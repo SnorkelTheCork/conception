@@ -54,7 +54,7 @@ Pour ma part, j'ai voulu tenter de créer un « lobby ». Comment est-on censé 
 
 ### Recherche de guide
 
-Comme c'est la première fois que je tente de réaliser un projet de ce genre, j'ai cherché un guide expliquant comment créer une salle d'attente. Après quelques recherches, je suis tombé sur la vidéo « Making a MULTIPLAYER Game? Join your Players with LOBBY! » de « Code Monkey ». Cette vidéo m'a beaucoup aidé à appréhender le mode multijoueur dans Unity.
+Comme c'est la première fois que je tente de réaliser un projet de ce genre, j'ai cherché un guide expliquant comment créer une salle d'attente. Après quelques recherches, je suis tombé sur la vidéo « [Making a MULTIPLAYER Game? Join your Players with LOBBY!](https://www.youtube.com/watch?v=-KDlEBfCBiU&t=27s) » de « Code Monkey ». Cette vidéo m'a beaucoup aidé à appréhender le mode multijoueur dans Unity.
 
 ### Paquets
 
