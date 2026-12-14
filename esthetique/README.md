@@ -12,27 +12,25 @@
 - Normes esthétiques de l’équipe
 
 ...
+## Normes esthétiques de l’équipe
 
-### Interface utilisateur (IU)
+## Maquette d’une scène de jeu
+![Maquette](medias/IU.png)
+## Interface utilisateur (IU)
 ![IU](medias/IU.png)
 <iframe width="560" height="315" src="https://www.youtube.com/embed/XU_XBaIsDxE?si=I5Xb9l6g1RqGSmgR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-### Concept Art
+## Concept Art
 <p align="center">
-  <img src="medias/soldat-concept_art.jpg" alt="Soldat - Concept art" width="32%" />
-  <img src="medias/3D/model_gratuite.png" alt="Soldat - gratuit" width="32%" />
-  <img src="medias/3D/soldat_parfait.png" alt="Soldat - parfait" width="32%" />
+  <img src="medias/soldat-concept_art.jpg" alt="Soldat - Concept art" height="420" />
+  <img src="medias/3D/soldat_parfait.png" alt="Soldat - parfait" height="420" />
+  <img src="medias/3D/soldat_gratuit.png" alt="Soldat - gratuit" height="420" />
 </p>
----------
 
-![Soldat - Concept art](medias/soldat-concept_art.jpg)
-![Soldat - gratuit](medias/3D/model_gratuite.png)
-![Soldat - parfait](medias/3D/soldat_parfait.png)
-
-### Son integré
+## Son integré
 <iframe width="560" height="315" src="https://www.youtube.com/embed/WX9qpP_ZPsU?si=yNlncYnSDItzoKFp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-### Soundboard
+## Soundboard
 - [BipDepart.wav](medias/soundboard/BipDepart.wav)
 - [BipRadio.wav](medias/soundboard/BipRadio.wav)
 - [SignalRevelation.wav](medias/soundboard/SignalRevelation.wav)
