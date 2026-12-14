@@ -12,9 +12,9 @@
 
 ## Concept Art
 <p align="center">
-  <img src="medias/soldat-concept_art.jpg" alt="Soldat - Concept art" height="420" />
-  <img src="medias/3D/soldat_parfait.png" alt="Soldat - parfait" height="420" />
-  <img src="medias/3D/soldat_gratuit.png" alt="Soldat - gratuit" height="420" />
+  <img src="https://raw.githubusercontent.com/tighzanour/conception/main/esthetique/medias/soldat-concept_art.jpg" alt="Soldat - Concept art" height="420" />
+  <img src="https://raw.githubusercontent.com/tighzanour/conception/main/esthetique/medias/3D/soldat_parfait.png" alt="Soldat - parfait" height="420" />
+  <img src="https://raw.githubusercontent.com/tighzanour/conception/main/esthetique/medias/3D/soldat_gratuit.png" alt="Soldat - gratuit" height="420" />
 </p>
 <p align="center">
   Concept art par Iryna  -  
