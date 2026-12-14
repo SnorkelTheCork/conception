@@ -4,6 +4,12 @@
 - Concept art ↗️
 - Démonstration d’intégration
 - Soundboard (ambiances et sons ponctuels)
+---------
+- Maquette (prototype ou mockup en anglais) d’une scène de jeu
+- Exemples de sons ponctuels
+- Exemples d’effets
+- Exemples d’apparition et de disparition
+- Normes esthétiques de l’équipe
 
 ...
 
