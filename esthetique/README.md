@@ -17,6 +17,9 @@
   <img src="medias/3D/soldat_gratuit.png" alt="Soldat - gratuit" height="420" />
 </p>
 
+### Inspirations
+![Moodboard](medias/Inspirations.jpg)
+
 ## Son integré
 <iframe width="560" height="315" src="https://www.youtube.com/embed/WX9qpP_ZPsU?si=yNlncYnSDItzoKFp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
